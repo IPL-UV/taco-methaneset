@@ -40,12 +40,12 @@ check((t["methane:peak_ppb"] > 0).all(), "positive peak in all")
 check((t["qa:zeros_frac"] > 0).all(), "there are cells exactly zero")
 check((t["methane:ime_ppb_px"] > 0).all(), "positive IME")
 
-esperado = (t["criteria:fades_out"] & t["criteria:ent_ok"] & t["criteria:lat_ok"] & t["criteria:fuera_ok"]
-            & t["criteria:ancho_ok"])
-check((t["criteria:pasa"] == esperado).all(), "criteria:pasa = the five flags")
-check((t["criteria:ancho_ok"] == (t["edge:downwind_width_m"] <= C.EDGE_WIDTH_MAX)).all(),
+esperado = (t["criteria:fades_out"] & t["criteria:upwind_ok"] & t["criteria:lateral_ok"] & t["criteria:foreign_ok"]
+            & t["criteria:width_ok"])
+check((t["criteria:passes"] == esperado).all(), "criteria:passes = the five flags")
+check((t["criteria:width_ok"] == (t["edge:downwind_width_m"] <= C.EDGE_WIDTH_MAX)).all(),
       f"ancho_ok = downwind width <= {C.EDGE_WIDTH_MAX:.0f} m")
-check((t["criteria:fuera_ok"] == (t["edge:foreign_mass_frac"] < C.OUTSIDE_MAX)).all(),
+check((t["criteria:foreign_ok"] == (t["edge:foreign_mass_frac"] < C.OUTSIDE_MAX)).all(),
       f"fuera_ok = foreign methane < {C.OUTSIDE_MAX}")
 check((t["edge:touches_edge"] == (t["edge:max_frac"] > C.TOCA_BORDE_FRAC)).all(),
       "touches_edge = edge:max_frac > 0.05")
@@ -70,6 +70,6 @@ for p in (C.RAW / t["path"]).sample(min(200, len(t)), random_state=0):
 check(not mal, f"200 GeoTIFFs with 49 bands of 90 x 120 (bad: {mal})")
 check(z_mal == 0, f"table mean height rebuilt from the TIF (bad: {z_mal})")
 
-print(f"volumes passing the five criteria: {int(t['criteria:pasa'].sum())} of {len(t)}")
+print(f"volumes passing the five criteria: {int(t['criteria:passes'].sum())} of {len(t)}")
 print(f"volumes touching an edge (more than 5% of the peak): {int(t['edge:touches_edge'].sum())}")
 print("ALL OK" if fallos == 0 else f"{fallos} FAILURES")

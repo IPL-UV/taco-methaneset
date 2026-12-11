@@ -24,8 +24,8 @@ COLUMNS = [
     "edge:upwind_ppb", "edge:downwind_ppb", "edge:downwind_slope", "edge:downwind_ref_ppb",
     "edge:downwind_width_m", "edge:top_ppb", "edge:bottom_ppb", "edge:foreign_mass_frac",
     "edge:max_frac", "edge:touches_edge",
-    "criteria:fades_out", "criteria:ent_ok", "criteria:lat_ok", "criteria:fuera_ok",
-    "criteria:ancho_ok", "criteria:pasa",
+    "criteria:fades_out", "criteria:upwind_ok", "criteria:lateral_ok", "criteria:foreign_ok",
+    "criteria:width_ok", "criteria:passes",
     "grid:level_heights_m", "qa:zeros_frac",
 ]
 
@@ -54,11 +54,11 @@ DESCRIPTIONS = {
     "edge:max_frac": "Largest of the four edge values (upwind, downwind, top, bottom) divided by methane:peak_ppb",
     "edge:touches_edge": "True when edge:max_frac is above 0.05: the plume reaches a domain boundary at more than 5% of its own peak",
     "criteria:fades_out": "Criterion of the projected bank: the plume fades before the downwind edge (edge:downwind_slope < 0 and edge:downwind_ppb < edge:downwind_ref_ppb)",
-    "criteria:ent_ok": "Criterion of the projected bank: edge:upwind_ppb below 2% of the peak",
-    "criteria:lat_ok": "Criterion of the projected bank: edge:top_ppb and edge:bottom_ppb below 2% of the peak",
-    "criteria:fuera_ok": "Criterion of the projected bank: edge:foreign_mass_frac below 0.002",
-    "criteria:ancho_ok": "Criterion of the projected bank: edge:downwind_width_m is 60 m or less",
-    "criteria:pasa": "The five criteria true at once: this volume would be selected for the projected bank",
+    "criteria:upwind_ok": "Criterion of the projected bank: edge:upwind_ppb below 2% of the peak",
+    "criteria:lateral_ok": "Criterion of the projected bank: edge:top_ppb and edge:bottom_ppb below 2% of the peak",
+    "criteria:foreign_ok": "Criterion of the projected bank: edge:foreign_mass_frac below 0.002",
+    "criteria:width_ok": "Criterion of the projected bank: edge:downwind_width_m is 60 m or less",
+    "criteria:passes": "The five criteria true at once: this volume would be selected for the projected bank",
     "grid:level_heights_m": "Height above ground of the middle of each of the 49 levels [m], from (PH + PHB) / g. The levels are not exactly 20 m apart (mean 20.45 m, from 9.9 to 991 m), so the heights travel with the row",
     "qa:zeros_frac": "Fraction of cells that are exactly zero",
 }
