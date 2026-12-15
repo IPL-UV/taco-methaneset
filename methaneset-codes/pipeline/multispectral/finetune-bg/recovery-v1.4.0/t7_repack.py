@@ -200,8 +200,12 @@ def main():
                              zip(l1.muestra, l1.hoja, l1["internal:offset"])]
 
     nuevas_l1 = []
+    # el id de cada muestra nueva tiene que ser el mismo que le da el level0 de abajo (orden de
+    # nuevas.id). Antes se numeraba en el orden de meta_por_muestra (por pais) y las hojas de las
+    # muestras recuperadas apuntaban a otra muestra o a ninguna. Arreglado en fix-ids/ (dic 2026).
+    orden = {sid: i for i, sid in enumerate(nuevas.id)}
     for sid, meta in meta_por_muestra.items():
-        idx = int(l0_pub["internal:current_id"].max()) + 1 + len(nuevas_l1) // 8 if "internal:current_id" in l0_pub else 0
+        idx = int(l0_pub["internal:current_id"].max()) + 1 + orden[sid]
         for r in meta:
             nuevas_l1.append({
                 "id": r["id"], "type": "FILE",

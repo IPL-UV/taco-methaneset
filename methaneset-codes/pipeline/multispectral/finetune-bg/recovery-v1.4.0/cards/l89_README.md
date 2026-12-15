@@ -243,6 +243,19 @@ rejected if their pixel hash matched another reference of the same sample. `bg:d
 every leaf is listed in `data/gee_ids_l89_finetune.csv` in the
 [code repository](https://github.com/IPL-UV/taco-methaneset).
 
+## Index fix (2026-12-15)
+
+The samples recovered in v1.4.0 had the ids that link a sample to its eight leaves numbered in two
+different orders, so their leaves pointed to another sample or to none (15 samples here). Besides,
+`internal:current_id` restarted at 0 in every country file, and `tacoreader` 2.4.21 `flatten()` joins
+the levels by id alone, so loading the `.tacocat` mixed samples from different files.
+
+The ids are now unique across the `.tacocat`, every leaf points to the sample named in its
+`internal:relative_path`, and the metadata inside the 6 affected `.tacozip` files was fixed the
+same way. No pixel, leaf or other column changed. Checked with `tacoreader` 2.4.21: the 1,370 samples
+load with their own eight leaves, from the `.tacocat` and file by file. Anything computed from v1.4.0
+through `flatten()` should be recomputed.
+
 ## Known limitation: thermal no-data
 
 `B10` and `B11` are brightness temperature from `T1_TOA`. Outside the TIRS swath (100 km) the

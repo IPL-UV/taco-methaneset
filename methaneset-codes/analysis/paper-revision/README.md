@@ -99,13 +99,19 @@ WORKERS=22 python band_ratio_pairs.py    # -> $METHANESET_WORK/band_ratio/*.json
 
 | Sensor | Formulation | Classical pair | Inverse pair |
 |---|---|---:|---:|
-| Sentinel-2 | raw quotient | 0.67 (B12/B11) | 0.70 (B11/B12) |
+| Sentinel-2 | raw quotient | 0.67 (B12/B11) | 0.69 (B11/B12) |
 | Sentinel-2 | MARS per-scene | 0.68 | 0.69 |
-| Landsat 8/9 | raw quotient | 0.73 (B07/B06) | 0.78 (B06/B07) |
-| Landsat 8/9 | MARS per-scene | 0.74 | 0.75 |
+| Landsat 8/9 | raw quotient | 0.73 (B07/B06) | 0.75 (B06/B07) |
+| Landsat 8/9 | MARS per-scene | 0.73 | 0.74 |
 
 The order of the pairs holds in both formulations; the advantage of the inverse pair shrinks from
-0.03 and 0.05 to 0.01 and 0.01.
+0.02 to 0.01 in both sensors.
+
+These medians were recomputed on 2026-12-15 on `v1.4.1`. The `v1.4.0` index mixed samples across
+files when loaded through `flatten()` (see `pipeline/multispectral/finetune-bg/recovery-v1.4.0/`),
+and 64 of the 266 cells of the earlier figure were off. `compute_snr_control.py` loads the same way,
+so the control ratios quoted below come from `v1.4.0` and should be recomputed before reuse; the
+paper no longer quotes them.
 
 ## Random-mask control for the per-band contrast
 

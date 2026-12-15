@@ -215,3 +215,16 @@ Generated with ❤️ using [TacoToolbox](https://github.com/tacotoolbox/tacotoo
 relative to the wind, counterclockwise from the wind direction, i.e. `(wind_dir - SAA) mod 360`.
 The previous value used the opposite sign, so querying the bank with it mirrored the plume's solar
 parallax. No column was renamed. Null when the wind is calm (<0.1 m/s) or SAA is missing.
+
+## Index fix (2026-12-15)
+
+The samples recovered in v1.4.0 had the ids that link a sample to its eight leaves numbered in two
+different orders, so their leaves pointed to another sample or to none (53 samples here). Besides,
+`internal:current_id` restarted at 0 in every country file, and `tacoreader` 2.4.21 `flatten()` joins
+the levels by id alone, so loading the `.tacocat` mixed samples from different files.
+
+The ids are now unique across the `.tacocat`, every leaf points to the sample named in its
+`internal:relative_path`, and the metadata inside the 7 affected `.tacozip` files was fixed the
+same way. No pixel, leaf or other column changed. Checked with `tacoreader` 2.4.21: the 3,605 samples
+load with their own eight leaves, from the `.tacocat` and file by file. Anything computed from v1.4.0
+through `flatten()` should be recomputed.
